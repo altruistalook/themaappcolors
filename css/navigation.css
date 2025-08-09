@@ -1,0 +1,45 @@
+/* Tab Navigation */
+.tab-navigation {
+    display: flex;
+    background: transparent;
+    /* border: 1px solid var(--baseColors-secondary-60); */
+    border-radius: var(--radius-lg);
+    padding: var(--space-1);
+    margin-bottom: var(--space-1);
+    gap: var(--space-1);
+}
+
+.tab-button {
+    background: var(--baseColors-secondary-80);
+    color: var(--text-secondary-30);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: var(--space-1) var(--space-3);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    -webkit-border-radius: var(--radius-sm);
+    -moz-border-radius: var(--radius-sm);
+    -ms-border-radius: var(--radius-sm);
+    -o-border-radius: var(--radius-sm);
+}
+
+.tab-button:hover {
+    background: var(--baseColors-secondary);
+    color: var(--text-secondary);
+}
+
+.tab-button.active {
+    background: var(--baseColors-secondary-30);
+    color: var(--text-secondary);
+}
+
+/* Tab Panels */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}

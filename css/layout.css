@@ -1,0 +1,59 @@
+/* Layout Components */
+.container {
+    width: 96%;
+
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-2);
+    margin: var(--space-2) 0;
+}
+
+.feature {
+    background: var(--baseColors-windows-80);
+    border: 1px solid var(--baseColors-secondary-60);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2);
+    transition: all var(--transition-fast);
+}
+
+.feature:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.export-options {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.content-section {
+    max-width: 100%;
+    color: var(--text-primary-30);
+}
+
+.content-section h3 {
+    margin: 0 0 var(--space-1) 0;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary-30);
+    text-align: center;
+}
+
+.content-section p {
+    margin: 0 0 var(--space-2) 0;
+    color: var(--text-primary-30);
+    line-height: var(--line-height-relaxed);
+    text-align: center;
+}
+
+.shadow-preview {
+    background: var(--baseColors-ventanas-80);
+    border: 1px solid var(--baseColors-secondary-60);
+}

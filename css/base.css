@@ -1,0 +1,136 @@
+/* Main CSS - Import all modules */
+@import url('./variables.css');
+@import url('./reset.css');
+@import url('./header.css');
+@import url('./navigation.css');
+@import url('./components.css');
+@import url('./colors.css');
+@import url('./variables-panel.css');
+@import url('./layout.css');
+@import url('./responsive.css');
+
+.usage-example {
+    background: var(--baseColors-windows-90);
+
+    padding: var(--space-2);
+    margin: var(--space-2) 0;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+}
+
+.usage-example code {
+    background: var(--baseColors-windows-80);
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    font-family: 'Fira Code', monospace;
+    color: var(--baseColors-secondary);
+    font-size: var(--font-size-xs);
+}
+
+/* Export Actions */
+.export-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    /* padding-bottom: var(--space-2); */
+    border-bottom: 1px solid var(--glass-border);
+    flex-wrap: wrap;
+}
+
+/* Code Formatter Styles */
+.code-formatter {
+    background: var(--baseColors-windows-95);
+    margin-top: var(--space-1);
+    border-radius: var(--radius-md);
+    padding:0;
+    font-family: 'Fira Code', monospace;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    overflow-x: auto;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+/* CSS Syntax Highlighting */
+.css-comment {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.css-variable {
+    color: var(--baseColors-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.css-property {
+    color: var(--baseColors-accent);
+}
+
+.css-color {
+    color: var(--baseColors-neutral);
+    font-weight: var(--font-weight-bold);
+}
+
+.css-bracket {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.css-selector {
+    color: var(--baseColors-secondary);
+    font-weight: var(--font-weight-bold);
+}
+
+/* JSON Formatter Styles */
+.json-formatter {
+    background: var(--baseColors-windows-95);
+    border: 1px solid var(--baseColors-secondary-60);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    font-family: 'Fira Code', monospace;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    overflow-x: auto;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.json-formatter pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.json-key {
+    color: var(--baseColors-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.json-string {
+    color: var(--baseColors-accent);
+}
+
+.json-number {
+    color: var(--baseColors-neutral);
+}
+
+.json-boolean {
+    color: var(--text-accent);
+}
+
+.json-null {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.json-bracket {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.json-comma {
+    color: var(--text-primary);
+}

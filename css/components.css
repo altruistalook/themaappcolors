@@ -1,0 +1,233 @@
+/* Cards */
+.card {
+    background: var(--baseColors-windows-80);
+    border: 1px solid var(--baseColors-secondary-60);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2);
+    
+    transition: all var(--transition-fast);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--baseColors-secondary-40);
+    color:var(--baseColors-primary);
+
+    border: none;
+    box-shadow: none;
+    border-radius: var(--radius-md);
+    padding: var(--space-1) var(--space-4);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: var(--baseColors-accent);
+
+}
+
+.export-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--baseColors-secondary-40);
+    border: 1px solid var(--baseColors-secondary-60);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.export-btn:hover {
+    background: var(--baseColors-accent);
+    color: var(--text-accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.copy-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.copy-btn:hover {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+.copy-btn.copied {
+    color: var(--color-secondary);
+}
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--baseColors-secondary);
+    backdrop-filter: var(--glass-backdrop);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    z-index: var(--z-modal);
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all var(--transition-normal);
+    max-width: 300px;
+    word-wrap: break-word;
+}
+
+.toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.toast .material-icons {
+    color: var(--baseColors-secondary);
+    font-size: 18px;
+}
+
+/* Toast variants */
+.toast.success {
+    border-color: var(--baseColors-secondary);
+}
+
+.toast.success .material-icons {
+    color: var(--baseColors-secondary);
+}
+
+.toast.error {
+    border-color: var(--baseColors-accent);
+}
+
+.toast.error .material-icons {
+    color: var(--baseColors-accent);
+}
+
+.toast.warning {
+    border-color: var(--baseColors-neutral);
+}
+
+.toast.warning .material-icons {
+    color: var(--baseColors-neutral);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-modal);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--baseColors-primary-95);
+    opacity: 0.8;
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1;
+    background: var(--baseColors-primary);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3);
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: hidden;
+    box-shadow: var(--shadow-xl);
+    z-index: var(--z-modal-cont);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 1;
+    -webkit-border-radius: var(--radius-lg);
+    -moz-border-radius: var(--radius-lg);
+    -ms-border-radius: var(--radius-lg);
+    -o-border-radius: var(--radius-lg);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: var(--baseColors-accent-20);
+    color: var(--baseColors-accent);
+}
+
+.modal-close .material-icons {
+    font-size: 20px;
+}
+
+/* Tauri-specific styles */
+.tauri-only {
+    display: none;
+}
+
+body.tauri-app .tauri-only {
+    display: inline-flex;
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Theme Studio | Professional CSS Variable Manager</title>
+    
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Base styles -->
+    <link rel="stylesheet" href="css/base.css">
+    
+    <!-- Theme definitions and manager -->
+    <script type="module" src="js/theme-definitions.js"></script>
+    <script type="module" src="js/theme-manager.js"></script>
+    
+    <!-- Main app script -->
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        
+            <h1> Dynamic Theme Studio</h1>
+            <div class="theme-selector">
+                <label for="theme-select">Tema:</label>
+                <select id="theme-select" class="theme-select" aria-label="Seleccionar tema">
+                    <!-- Options will be populated by JavaScript -->
+                </select>
+            </div>
+        
+    </header>
+
+    <main class="container">
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+            <button class="tab-button active" data-tab="demo">Demo</button>
+            <button class="tab-button" data-tab="colors">Paleta de Colores</button>
+            <button class="tab-button" data-tab="variables">Variables CSS</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Demo Tab -->
+            <section id="demo-tab" class="tab-panel active">
+                <div class="content-section">
+                    <h3><span class="material-icons">auto_awesome</span> Bienvenido al Studio de Temas Dinámicos</h3>
+                    <p>Experimenta con nuestro sistema avanzado de gestión de temas. Utiliza el selector superior para cambiar entre diferentes paletas de colores y observa cómo todos los elementos se adaptan instantáneamente.</p>
+
+                    <div class="card">
+                        <h4><span class="material-icons">gps_fixed</span> Demostración Interactiva</h4>
+                        <p>Esta tarjeta cambia su apariencia automáticamente según el tema seleccionado. Observa las transiciones suaves y los efectos visuales modernos.</p>
+                        <button class="btn">
+                            <span class="material-icons">palette</span>
+                            Explorar Temas
+                        </button>
+                    </div>
+
+                    <div class="features">
+                        <div class="feature">
+                            <h5>🚀 Rendimiento Optimizado</h5>
+                            <p>Variables CSS nativas para cambios instantáneos sin recarga de página.</p>
+                        </div>
+                        <div class="feature">
+                            <h5>🎨 Diseño Adaptativo</h5>
+                            <p>Todos los componentes responden automáticamente a los cambios de tema.</p>
+                        </div>
+                        <div class="feature">
+                            <h5>⚡ Tecnología Moderna</h5>
+                            <p>Implementado con las últimas tendencias en CSS y JavaScript.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Colors Tab -->
+            <section id="colors-tab" class="tab-panel">
+                <div class="content-section">
+                    <h3>Paleta de Colores del Tema Actual</h3>
+                    <p>Aquí puedes ver todos los colores generados para el tema seleccionado.</p>
+                    <p class="usage-example">
+                        <strong>Ejemplo de uso:</strong> 
+                        <code>background-color: var(--baseColors-primary);</code> o 
+                        <code>color: var(--text-secondary);</code>
+                    </p>
+                    
+                    <div id="dynamic-color-groups" class="color-groups">
+                        <!-- Color groups will be populated dynamically by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Variables Tab -->
+            <section id="variables-tab" class="tab-panel">
+                <div class="content-section">
+                    <h3>Variables CSS colores Generadas</h3>
+                    <!-- <p>Lista completa de todas las variables CSS disponibles en el tema actual.</p> -->
+                    <p class="usage-example">
+                        <strong>Ejemplo de uso:</strong> 
+                        <code>background-color: var(--baseColors-primary);</code> o 
+                        <code>color: var(--text-secondary);</code>
+                    </p>
+                    
+                    <div class="export-options">
+                        <button id="load-theme" class="export-btn tauri-only">
+                            <span class="material-icons">upload_file</span>
+                            Cargar Tema
+                        </button>
+                        <button id="export-css" class="export-btn">
+                            <span class="material-icons">download</span>
+                            Exportar CSS
+                        </button>
+                        <button id="export-json" class="export-btn">
+                            <span class="material-icons">code</span>
+                            Exportar JSON
+                        </button>
+                        <button id="share-theme" class="export-btn">
+                            <span class="material-icons">share</span>
+                            Compartir Tema
+                        </button>
+                    </div>
+                    
+                    <div class="variables-container">
+                        <div class="search-box">
+                            <input type="text" id="variable-search" placeholder="Buscar variable CSS...">
+                        </div>
+                        <div id="css-variables-list" class="variables-list">
+                            <!-- Variables will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <span class="material-icons">check_circle</span>
+        <span id="toast-message">¡Copiado al portapapeles!</span>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal">
+        <div class="modal-content">
+             <button class="modal-close">&times;</button>
+            <div class="modal-header">
+                <h3 id="modal-title">Exportar Tema</h3>
+               
+            </div>
+            <div id="modal-content" class="modal-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>Por los hechos os conoceran</p>
+        </div>
+    </footer>
+</body>
+</html>

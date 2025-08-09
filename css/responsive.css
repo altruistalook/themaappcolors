@@ -1,0 +1,43 @@
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app-header .container {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+    }
+    
+    .variables-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .color-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .export-options {
+        flex-direction: column;
+    }
+    
+    .tab-navigation {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 98%;
+        padding: 0 var(--space-2);
+    }
+    
+    .app-header h1 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .theme-select {
+        min-width: 120px;
+    }
+}
